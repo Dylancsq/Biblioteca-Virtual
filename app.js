@@ -1,13 +1,13 @@
-/* Biblioteca SESC Online — protótipo de demonstração
+/* Biblioteca Virtual — protótipo mobile-first
    Dados salvos no localStorage do navegador (sem servidor). */
 'use strict';
 
 const STORE_KEY = 'sesc-biblioteca-v1';
 const SESSION_KEY = 'sesc-biblioteca-sessao';
-const DIAS_RETIRADA = 3;      // prazo para retirar um livro reservado
-const DIAS_EMPRESTIMO = 14;   // prazo do empréstimo
-const DIAS_RENOVACAO = 7;     // prazo extra ao renovar
-const MAX_ATIVOS = 3;         // limite de livros por usuário
+const DIAS_RETIRADA = 3;
+const DIAS_EMPRESTIMO = 14;
+const DIAS_RENOVACAO = 7;
+const MAX_ATIVOS = 3;
 
 const UNIDADES = ['Unidade Centro', 'Unidade Norte', 'Unidade Sul'];
 const CATEGORIAS = ['Romance', 'Clássicos', 'Infantojuvenil', 'História', 'Ciências'];
@@ -16,25 +16,25 @@ const USUARIOS = [
   { carteirinha: '1001', nome: 'Maria Silva', validade: '2027-12-31' },
   { carteirinha: '1002', nome: 'João Souza', validade: '2027-06-30' },
   { carteirinha: '1003', nome: 'Ana Lima', validade: '2027-03-31' },
-  { carteirinha: '1004', nome: 'Carlos Pereira', validade: '2025-01-31' } // vencida (demonstração)
+  { carteirinha: '1004', nome: 'Carlos Pereira', validade: '2025-01-31' }
 ];
-const FUNCIONARIO = { usuario: 'func', senha: 'sesc123', nome: 'Atendente da Biblioteca' };
+const FUNCIONARIO = { usuario: 'func', senha: 'sesc123', nome: 'Atendente' };
 
 const LIVROS = [
-  { id: 1, titulo: 'Dom Casmurro', autor: 'Machado de Assis', cat: 'Clássicos', unidade: UNIDADES[0], exemplares: 1, cor: '#0b4f8a' },
-  { id: 2, titulo: 'Capitães da Areia', autor: 'Jorge Amado', cat: 'Romance', unidade: UNIDADES[0], exemplares: 2, cor: '#c2571a' },
-  { id: 3, titulo: 'Vidas Secas', autor: 'Graciliano Ramos', cat: 'Romance', unidade: UNIDADES[1], exemplares: 1, cor: '#a8741a' },
-  { id: 4, titulo: 'A Hora da Estrela', autor: 'Clarice Lispector', cat: 'Romance', unidade: UNIDADES[1], exemplares: 1, cor: '#7b3f98' },
-  { id: 5, titulo: 'O Cortiço', autor: 'Aluísio Azevedo', cat: 'Clássicos', unidade: UNIDADES[2], exemplares: 2, cor: '#2f7d5b' },
-  { id: 6, titulo: 'Grande Sertão: Veredas', autor: 'Guimarães Rosa', cat: 'Clássicos', unidade: UNIDADES[0], exemplares: 1, cor: '#8a4b2a' },
-  { id: 7, titulo: 'Memórias Póstumas de Brás Cubas', autor: 'Machado de Assis', cat: 'Clássicos', unidade: UNIDADES[2], exemplares: 2, cor: '#37588a' },
-  { id: 8, titulo: 'Quarto de Despejo', autor: 'Carolina Maria de Jesus', cat: 'História', unidade: UNIDADES[1], exemplares: 2, cor: '#b03a48' },
-  { id: 9, titulo: 'Casa-Grande & Senzala', autor: 'Gilberto Freyre', cat: 'História', unidade: UNIDADES[0], exemplares: 1, cor: '#5c6b2f' },
-  { id: 10, titulo: 'O Pequeno Príncipe', autor: 'Antoine de Saint-Exupéry', cat: 'Infantojuvenil', unidade: UNIDADES[2], exemplares: 3, cor: '#1f8aa8' },
-  { id: 11, titulo: 'Reinações de Narizinho', autor: 'Monteiro Lobato', cat: 'Infantojuvenil', unidade: UNIDADES[1], exemplares: 2, cor: '#d0841f' },
-  { id: 12, titulo: 'Sapiens: Uma Breve História da Humanidade', autor: 'Yuval Noah Harari', cat: 'História', unidade: UNIDADES[0], exemplares: 2, cor: '#3d4f63' },
-  { id: 13, titulo: 'Uma Breve História do Tempo', autor: 'Stephen Hawking', cat: 'Ciências', unidade: UNIDADES[2], exemplares: 1, cor: '#27386b' },
-  { id: 14, titulo: 'O Mundo Assombrado pelos Demônios', autor: 'Carl Sagan', cat: 'Ciências', unidade: UNIDADES[1], exemplares: 1, cor: '#5a2f6b' }
+  { id: 1, titulo: 'Dom Casmurro', autor: 'Machado de Assis', cat: 'Clássicos', unidade: UNIDADES[0], exemplares: 1, cor: '#0b4f8a', capa: 'https://picsum.photos/seed/dom-casmurro/400/260' },
+  { id: 2, titulo: 'Capitães da Areia', autor: 'Jorge Amado', cat: 'Romance', unidade: UNIDADES[0], exemplares: 2, cor: '#c2571a', capa: 'https://picsum.photos/seed/capitaes-areia/400/260' },
+  { id: 3, titulo: 'Vidas Secas', autor: 'Graciliano Ramos', cat: 'Romance', unidade: UNIDADES[1], exemplares: 1, cor: '#a8741a', capa: 'https://picsum.photos/seed/vidas-secas/400/260' },
+  { id: 4, titulo: 'A Hora da Estrela', autor: 'Clarice Lispector', cat: 'Romance', unidade: UNIDADES[1], exemplares: 1, cor: '#7b3f98', capa: 'https://picsum.photos/seed/hora-estrela/400/260' },
+  { id: 5, titulo: 'O Cortiço', autor: 'Aluísio Azevedo', cat: 'Clássicos', unidade: UNIDADES[2], exemplares: 2, cor: '#2f7d5b', capa: 'https://picsum.photos/seed/o-cortico/400/260' },
+  { id: 6, titulo: 'Grande Sertão: Veredas', autor: 'Guimarães Rosa', cat: 'Clássicos', unidade: UNIDADES[0], exemplares: 1, cor: '#8a4b2a', capa: 'https://picsum.photos/seed/grande-sertao/400/260' },
+  { id: 7, titulo: 'Memórias Póstumas de Brás Cubas', autor: 'Machado de Assis', cat: 'Clássicos', unidade: UNIDADES[2], exemplares: 2, cor: '#37588a', capa: 'https://picsum.photos/seed/bras-cubas/400/260' },
+  { id: 8, titulo: 'Quarto de Despejo', autor: 'Carolina Maria de Jesus', cat: 'História', unidade: UNIDADES[1], exemplares: 2, cor: '#b03a48', capa: 'https://picsum.photos/seed/quarto-despejo/400/260' },
+  { id: 9, titulo: 'Casa-Grande & Senzala', autor: 'Gilberto Freyre', cat: 'História', unidade: UNIDADES[0], exemplares: 1, cor: '#5c6b2f', capa: 'https://picsum.photos/seed/casa-grande/400/260' },
+  { id: 10, titulo: 'O Pequeno Príncipe', autor: 'Antoine de Saint-Exupéry', cat: 'Infantojuvenil', unidade: UNIDADES[2], exemplares: 3, cor: '#1f8aa8', capa: 'https://picsum.photos/seed/pequeno-principe/400/260' },
+  { id: 11, titulo: 'Reinações de Narizinho', autor: 'Monteiro Lobato', cat: 'Infantojuvenil', unidade: UNIDADES[1], exemplares: 2, cor: '#d0841f', capa: 'https://picsum.photos/seed/narizinho/400/260' },
+  { id: 12, titulo: 'Sapiens: Uma Breve História da Humanidade', autor: 'Yuval Noah Harari', cat: 'História', unidade: UNIDADES[0], exemplares: 2, cor: '#3d4f63', capa: 'https://picsum.photos/seed/sapiens/400/260' },
+  { id: 13, titulo: 'Uma Breve História do Tempo', autor: 'Stephen Hawking', cat: 'Ciências', unidade: UNIDADES[2], exemplares: 1, cor: '#27386b', capa: 'https://picsum.photos/seed/historia-tempo/400/260' },
+  { id: 14, titulo: 'O Mundo Assombrado pelos Demônios', autor: 'Carl Sagan', cat: 'Ciências', unidade: UNIDADES[1], exemplares: 1, cor: '#5a2f6b', capa: 'https://picsum.photos/seed/mundo-assombrado/400/260' }
 ];
 
 /* ---------- datas ---------- */
@@ -85,23 +85,21 @@ function notificar(carteirinha, msg) {
   S.notifs.unshift({ id: Date.now() + Math.random(), carteirinha, msg, data: hojeISO(), lida: false });
 }
 
-/* Quando sobra exemplar, o primeiro da fila passa a "pronta" (retirada reservada). */
 function promoverFila(livroId) {
   const l = livro(livroId);
   while (livres(l) > 0 && filaDe(livroId).length > 0) {
     const r = filaDe(livroId)[0];
     r.status = 'pronta';
     r.retirarAte = somaDias(DIAS_RETIRADA);
-    notificar(r.carteirinha, `Sua vez chegou! "${l.titulo}" está reservado para você na ${l.unidade}. Retire até ${br(r.retirarAte)}.`);
+    notificar(r.carteirinha, `"${l.titulo}" disponível na ${l.unidade}. Retire até ${br(r.retirarAte)}.`);
   }
 }
 
-/* Reservas prontas que passaram do prazo de retirada voltam para a fila do próximo. */
 function expirarReservas() {
   let mudou = false;
   S.reservas.filter(r => r.status === 'pronta' && r.retirarAte < hojeISO()).forEach(r => {
     r.status = 'cancelado';
-    notificar(r.carteirinha, `Sua reserva de "${livro(r.livroId).titulo}" expirou por falta de retirada.`);
+    notificar(r.carteirinha, `Reserva de "${livro(r.livroId).titulo}" expirada.`);
     promoverFila(r.livroId);
     mudou = true;
   });
@@ -111,15 +109,15 @@ function expirarReservas() {
 function solicitar(carteirinha, livroId) {
   const u = usuario(carteirinha), l = livro(livroId);
   if (!u || !l) return { ok: false, msg: 'Dados inválidos.' };
-  if (u.validade < hojeISO()) return { ok: false, msg: 'Sua carteirinha está vencida. Procure o atendimento para renová-la.' };
-  if (ativosDe(carteirinha).some(r => r.livroId === livroId)) return { ok: false, msg: 'Você já tem uma solicitação ativa para este livro.' };
-  if (ativosDe(carteirinha).length >= MAX_ATIVOS) return { ok: false, msg: `Limite de ${MAX_ATIVOS} livros simultâneos atingido.` };
+  if (u.validade < hojeISO()) return { ok: false, msg: 'Carteirinha vencida. Procure o atendimento.' };
+  if (ativosDe(carteirinha).some(r => r.livroId === livroId)) return { ok: false, msg: 'Você já solicitou este livro.' };
+  if (ativosDe(carteirinha).length >= MAX_ATIVOS) return { ok: false, msg: `Limite de ${MAX_ATIVOS} livros atingido.` };
   const r = { id: S.proximoId++, livroId, carteirinha, status: 'fila', criadoEm: hojeISO() };
   S.reservas.push(r);
   promoverFila(livroId);
   salvar();
-  if (r.status === 'pronta') return { ok: true, msg: `Reservado! Retire "${l.titulo}" na ${l.unidade} até ${br(r.retirarAte)}.` };
-  return { ok: true, msg: `Você entrou na fila de "${l.titulo}": posição ${posicao(r)}.` };
+  if (r.status === 'pronta') return { ok: true, msg: `Reservado! Retire até ${br(r.retirarAte)}.` };
+  return { ok: true, msg: `Você entrou na fila (${posicao(r)}º lugar).` };
 }
 
 function cancelar(id) {
@@ -133,7 +131,7 @@ function cancelar(id) {
 
 function confirmarRetirada(id) {
   const r = S.reservas.find(x => x.id === id);
-  if (!r || r.status !== 'pronta') return { ok: false, msg: 'Reserva não está pronta para retirada.' };
+  if (!r || r.status !== 'pronta') return { ok: false, msg: 'Reserva não está pronta.' };
   r.status = 'emprestado';
   r.vence = somaDias(DIAS_EMPRESTIMO);
   r.renovacoes = 0;
@@ -151,23 +149,23 @@ function devolver(id) {
   promoverFila(r.livroId);
   salvar();
   const prox = S.reservas.find(x => x.status === 'pronta' && !antes.has(x.id));
-  return { ok: true, msg: prox ? `Devolução registrada. ${usuario(prox.carteirinha).nome} foi avisado(a) para retirar.` : 'Devolução registrada.' };
+  return { ok: true, msg: prox ? `Devolvido. ${usuario(prox.carteirinha).nome} foi avisado(a).` : 'Devolução registrada.' };
 }
 
 function renovar(id) {
   const r = S.reservas.find(x => x.id === id);
   if (!r || r.status !== 'emprestado') return { ok: false, msg: 'Empréstimo não encontrado.' };
-  if (atrasado(r)) return { ok: false, msg: 'Empréstimo em atraso não pode ser renovado. Devolva o livro.' };
-  if ((r.renovacoes || 0) >= 1) return { ok: false, msg: 'Este empréstimo já foi renovado uma vez.' };
-  if (filaDe(r.livroId).length > 0) return { ok: false, msg: 'Há pessoas na fila deste livro, então não é possível renovar.' };
+  if (atrasado(r)) return { ok: false, msg: 'Em atraso: devolva o livro.' };
+  if ((r.renovacoes || 0) >= 1) return { ok: false, msg: 'Limite de renovação atingido.' };
+  if (filaDe(r.livroId).length > 0) return { ok: false, msg: 'Há fila de espera para este livro.' };
   r.vence = somaDiasA(r.vence, DIAS_RENOVACAO);
   r.renovacoes = 1;
   salvar();
-  return { ok: true, msg: `Renovado! Nova data de devolução: ${br(r.vence)}.` };
+  return { ok: true, msg: `Renovado até ${br(r.vence)}.` };
 }
 
 /* ---------- interface ---------- */
-let sessao = null;       // { papel: 'usuario'|'func', carteirinha?, nome }
+let sessao = null;
 let aba = 'catalogo';
 let abaLogin = 'usuario';
 const ui = { q: '', cat: '', unidade: '', livres: false };
@@ -179,16 +177,16 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toast.h);
-  toast.h = setTimeout(() => t.classList.remove('show'), 3400);
+  toast.h = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
 function statusBadge(r) {
-  if (r.status === 'fila') return `<span class="badge b-wait">Na fila · ${posicao(r)}º lugar</span>`;
-  if (r.status === 'pronta') return `<span class="badge b-info">Pronto para retirar até ${br(r.retirarAte)}</span>`;
+  if (r.status === 'fila') return `<span class="badge b-wait">Fila · ${posicao(r)}º</span>`;
+  if (r.status === 'pronta') return `<span class="badge b-info">Retirar até ${br(r.retirarAte)}</span>`;
   if (r.status === 'emprestado') return atrasado(r)
-    ? `<span class="badge b-no">Em atraso desde ${br(r.vence)}</span>`
-    : `<span class="badge b-ok">Emprestado · devolver até ${br(r.vence)}</span>`;
-  if (r.status === 'devolvido') return `<span class="badge b-gray">Devolvido em ${br(r.devolvidoEm)}</span>`;
+    ? `<span class="badge b-no">Atrasado · ${br(r.vence)}</span>`
+    : `<span class="badge b-ok">Devolver até ${br(r.vence)}</span>`;
+  if (r.status === 'devolvido') return `<span class="badge b-gray">Devolvido · ${br(r.devolvidoEm)}</span>`;
   return '<span class="badge b-gray">Cancelado</span>';
 }
 
@@ -197,11 +195,12 @@ function naoLidas() { return S.notifs.filter(n => n.carteirinha === sessao.carte
 function renderTopo() {
   const box = $('#userbox'), nav = $('#nav');
   if (!sessao) { box.innerHTML = ''; nav.innerHTML = ''; return; }
-  box.innerHTML = `<span>Olá, <b>${esc(sessao.nome)}</b>${sessao.papel === 'usuario' ? ` · carteirinha ${esc(sessao.carteirinha)}` : ' (funcionário)'}</span>
+  const primeiroNome = sessao.nome.split(' ')[0];
+  box.innerHTML = `<span><b>${esc(primeiroNome)}</b></span>
     <button class="btn sec" data-act="sair">Sair</button>`;
   const abas = sessao.papel === 'usuario'
-    ? [['catalogo', 'Catálogo'], ['minhas', 'Minhas reservas'], ['avisos', 'Avisos' + (naoLidas() ? `<span class="badge-n">${naoLidas()}</span>` : '')]]
-    : [['painel', 'Painel de atendimento'], ['catalogo', 'Acervo']];
+    ? [['catalogo', 'Catálogo'], ['minhas', 'Reservas'], ['avisos', 'Avisos' + (naoLidas() ? `<span class="badge-n">${naoLidas()}</span>` : '')]]
+    : [['painel', 'Atendimento'], ['catalogo', 'Acervo']];
   nav.innerHTML = abas.map(([id, nome]) => `<button class="${aba === id ? 'on' : ''}" data-aba="${id}">${nome}</button>`).join('');
 }
 
@@ -210,18 +209,18 @@ function renderLogin() {
   $('#app').innerHTML = `
   <div class="login">
     <div class="seg">
-      <button class="btn ${u ? '' : 'sec'}" data-login-aba="usuario">Sou usuário</button>
-      <button class="btn ${u ? 'sec' : ''}" data-login-aba="func">Sou funcionário</button>
+      <button class="btn ${u ? '' : 'sec'}" data-login-aba="usuario">Usuário</button>
+      <button class="btn ${u ? 'sec' : ''}" data-login-aba="func">Funcionário</button>
     </div>
     <form id="form-login">
-      ${u ? `<label for="f1">Número da carteirinha SESC</label><input id="f1" inputmode="numeric" placeholder="Ex.: 1001" autocomplete="off" required>`
+      ${u ? `<label for="f1">Carteirinha</label><input id="f1" inputmode="numeric" placeholder="Ex.: 1001" autocomplete="off" required>`
           : `<label for="f1">Usuário</label><input id="f1" autocomplete="off" required>
              <label for="f2">Senha</label><input id="f2" type="password" required>`}
       <p><button class="btn full" type="submit">Entrar</button></p>
     </form>
-    <div class="hint"><b>Contas de demonstração</b><br>
-      ${u ? USUARIOS.map(x => `<button class="btn sec" data-fill="${x.carteirinha}">${esc(x.nome.split(' ')[0])} (${x.carteirinha})${x.validade < hojeISO() ? ' · vencida' : ''}</button>`).join('')
-          : `<button class="btn sec" data-fill-func="1">Preencher: func / sesc123</button>`}
+    <div class="hint"><b>Acesso rápido</b>
+      ${u ? USUARIOS.map(x => `<button class="btn sec" data-fill="${x.carteirinha}">${esc(x.nome.split(' ')[0])} (${x.carteirinha})</button>`).join('')
+          : `<button class="btn sec" data-fill-func="1">func / sesc123</button>`}
     </div>
   </div>`;
 }
@@ -238,34 +237,39 @@ function cardLivro(l) {
   const lv = livres(l), fila = filaDe(l.id).length;
   const meu = sessao.papel === 'usuario' ? ativosDe(sessao.carteirinha).find(r => r.livroId === l.id) : null;
   const disp = lv > 0
-    ? `<span class="badge b-ok">Disponível · ${lv} de ${l.exemplares}</span>`
+    ? `<span class="badge b-ok">${lv} disponível${lv > 1 ? 'is' : ''}</span>`
     : `<span class="badge b-no">Indisponível${fila ? ` · ${fila} na fila` : ''}</span>`;
   let acao = '';
   if (sessao.papel === 'usuario') {
-    if (meu) acao = `<button class="btn sec full" disabled>${meu.status === 'fila' ? 'Você está na fila' : meu.status === 'pronta' ? 'Reservado para você' : 'Está com você'}</button>`;
+    if (meu) acao = `<button class="btn sec full" disabled>${meu.status === 'fila' ? 'Na fila' : meu.status === 'pronta' ? 'Reservado' : 'Com você'}</button>`;
     else if (lv > 0 && fila === 0) acao = `<button class="btn full" data-act="solicitar" data-id="${l.id}">Reservar</button>`;
     else acao = `<button class="btn sec full" data-act="solicitar" data-id="${l.id}">Entrar na fila</button>`;
   }
   return `<article class="book">
-    <div class="cover" style="background:linear-gradient(145deg,${l.cor},${l.cor}aa)">${esc(l.titulo)}</div>
-    <div class="info"><strong>${esc(l.titulo)}</strong><small>${esc(l.autor)}</small>
-      <small>${esc(l.cat)} · ${esc(l.unidade)}</small>${disp}
-      <div class="actions">${acao}</div></div></article>`;
+    <div class="cover" style="background-color:${l.cor};background-image:url('${l.capa}')"></div>
+    <div class="info">
+      <strong>${esc(l.titulo)}</strong>
+      <small>${esc(l.autor)}</small>
+      <small>${esc(l.unidade)}</small>
+      ${disp}
+      <div class="actions">${acao}</div>
+    </div>
+  </article>`;
 }
 
 function renderLista() {
   const el = $('#lista');
   if (!el) return;
   const arr = filtrarLivros();
-  el.innerHTML = arr.length ? arr.map(cardLivro).join('') : '<div class="empty" style="grid-column:1/-1">Nenhum livro encontrado com esses filtros.</div>';
+  el.innerHTML = arr.length ? arr.map(cardLivro).join('') : '<div class="empty">Nenhum livro encontrado.</div>';
 }
 
 function viewCatalogo() {
-  $('#app').innerHTML = `<section><h2>Catálogo de livros</h2>
+  $('#app').innerHTML = `<section><h2>Catálogo</h2>
     <div class="filters">
-      <input id="q" type="search" placeholder="Buscar por título ou autor" value="${esc(ui.q)}">
-      <select id="cat"><option value="">Todas as categorias</option>${CATEGORIAS.map(c => `<option ${ui.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
-      <select id="unidade"><option value="">Todas as unidades</option>${UNIDADES.map(c => `<option ${ui.unidade === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+      <input id="q" type="search" placeholder="Buscar título ou autor" value="${esc(ui.q)}">
+      <select id="cat"><option value="">Categorias</option>${CATEGORIAS.map(c => `<option ${ui.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+      <select id="unidade"><option value="">Unidades</option>${UNIDADES.map(c => `<option ${ui.unidade === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
       <label class="chk"><input type="checkbox" id="livres" ${ui.livres ? 'checked' : ''}> Só disponíveis</label>
     </div><div id="lista" class="grid"></div></section>`;
   renderLista();
@@ -282,20 +286,20 @@ function linhaReserva(r, comAcoes) {
     if (r.status === 'emprestado') btns += `<button class="btn sec" data-act="renovar" data-id="${r.id}">Renovar</button>`;
     if (r.status === 'fila' || r.status === 'pronta') btns += `<button class="btn warn" data-act="cancelar" data-id="${r.id}">Cancelar</button>`;
   }
-  return `<div class="row"><div class="meta"><strong>${esc(l.titulo)}</strong><small>${esc(l.autor)} · ${esc(l.unidade)}</small>${statusBadge(r)}</div><div class="btns">${btns}</div></div>`;
+  return `<div class="row"><div class="meta"><strong>${esc(l.titulo)}</strong><small>${esc(l.unidade)}</small>${statusBadge(r)}</div><div class="btns">${btns}</div></div>`;
 }
 
 function viewMinhas() {
   const minhas = S.reservas.filter(r => r.carteirinha === sessao.carteirinha).sort((a, b) => b.id - a.id);
   const ativas = minhas.filter(r => ATIVOS.includes(r.status)), hist = minhas.filter(r => !ATIVOS.includes(r.status));
-  $('#app').innerHTML = `<section><h2>Minhas reservas e empréstimos</h2>
-    <div class="list">${ativas.length ? ativas.map(r => linhaReserva(r, true)).join('') : '<div class="empty">Você não tem solicitações ativas. Que tal escolher um livro no catálogo?</div>'}</div>
+  $('#app').innerHTML = `<section><h2>Minhas reservas</h2>
+    <div class="list">${ativas.length ? ativas.map(r => linhaReserva(r, true)).join('') : '<div class="empty">Nenhuma solicitação ativa.</div>'}</div>
     ${hist.length ? `<h3>Histórico</h3><div class="list">${hist.map(r => linhaReserva(r, false)).join('')}</div>` : ''}</section>`;
 }
 
 function viewAvisos() {
   const ns = S.notifs.filter(n => n.carteirinha === sessao.carteirinha);
-  $('#app').innerHTML = `<section><h2>Avisos</h2><div class="list">${ns.length ? ns.map(n => `<div class="notif ${n.lida ? '' : 'new'}">${esc(n.msg)}<br><small>${br(n.data)}</small></div>`).join('') : '<div class="empty">Nenhum aviso por enquanto.</div>'}</div></section>`;
+  $('#app').innerHTML = `<section><h2>Avisos</h2><div class="list">${ns.length ? ns.map(n => `<div class="notif ${n.lida ? '' : 'new'}">${esc(n.msg)}<br><small>${br(n.data)}</small></div>`).join('') : '<div class="empty">Nenhum aviso.</div>'}</div></section>`;
   ns.forEach(n => { n.lida = true; });
   salvar();
   renderTopo();
@@ -308,21 +312,22 @@ function viewPainel() {
   const atr = emp.filter(atrasado);
   const nome = r => esc(usuario(r.carteirinha).nome);
   const livrosComFila = LIVROS.filter(l => filaDe(l.id).length);
-  $('#app').innerHTML = `<section><h2>Painel de atendimento</h2>
+  $('#app').innerHTML = `<section><h2>Atendimento</h2>
     <div class="stats">
-      <div class="stat"><b>${LIVROS.length}</b><span>títulos no acervo</span></div>
-      <div class="stat"><b>${emp.length}</b><span>empréstimos ativos</span></div>
-      <div class="stat"><b>${prontas.length}</b><span>aguardando retirada</span></div>
-      <div class="stat"><b>${fila.length}</b><span>pessoas em fila</span></div>
-      <div class="stat ${atr.length ? 'alert' : ''}"><b>${atr.length}</b><span>em atraso</span></div>
+      <div class="stat"><b>${LIVROS.length}</b><span>títulos</span></div>
+      <div class="stat"><b>${emp.length}</b><span>emprestados</span></div>
+      <div class="stat"><b>${prontas.length}</b><span>retiradas</span></div>
+      <div class="stat"><b>${fila.length}</b><span>em fila</span></div>
+      <div class="stat ${atr.length ? 'alert' : ''}"><b>${atr.length}</b><span>atrasos</span></div>
     </div>
     <h3>Aguardando retirada</h3>
-    <div class="list">${prontas.length ? prontas.map(r => `<div class="row"><div class="meta"><strong>${esc(livro(r.livroId).titulo)}</strong><small>${nome(r)} · carteirinha ${r.carteirinha}</small>${statusBadge(r)}</div>
-      <div class="btns"><button class="btn ok" data-act="retirar" data-id="${r.id}">Confirmar retirada</button><button class="btn warn" data-act="cancelar" data-id="${r.id}">Cancelar</button></div></div>`).join('') : '<div class="empty">Nenhuma reserva aguardando retirada.</div>'}</div>
-    <h3>Empréstimos em andamento</h3>
-    ${emp.length ? `<div class="scroll"><table><thead><tr><th>Livro</th><th>Usuário</th><th>Devolução</th><th></th></tr></thead><tbody>${emp.map(r => `<tr><td>${esc(livro(r.livroId).titulo)}</td><td>${nome(r)} (${r.carteirinha})</td><td>${statusBadge(r)}</td><td><button class="btn" data-act="devolver" data-id="${r.id}">Registrar devolução</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nenhum empréstimo ativo.</div>'}
-    <h3>Filas de espera</h3>
-    <div class="list">${livrosComFila.length ? livrosComFila.map(l => `<div class="row"><div class="meta"><strong>${esc(l.titulo)}</strong><small>${filaDe(l.id).map((r, i) => `${i + 1}º ${esc(usuario(r.carteirinha).nome)}`).join(' · ')}</small></div></div>`).join('') : '<div class="empty">Nenhuma fila no momento.</div>'}</div>
+    <div class="list">${prontas.length ? prontas.map(r => `<div class="row"><div class="meta"><strong>${esc(livro(r.livroId).titulo)}</strong><small>${nome(r)} · ${r.carteirinha}</small>${statusBadge(r)}</div>
+      <div class="btns"><button class="btn ok" data-act="retirar" data-id="${r.id}">Confirmar</button><button class="btn warn" data-act="cancelar" data-id="${r.id}">Cancelar</button></div></div>`).join('') : '<div class="empty">Nenhuma retirada pendente.</div>'}</div>
+    <h3>Empréstimos</h3>
+    <div class="list">${emp.length ? emp.map(r => `<div class="row"><div class="meta"><strong>${esc(livro(r.livroId).titulo)}</strong><small>${nome(r)} · ${r.carteirinha}</small>${statusBadge(r)}</div>
+      <div class="btns"><button class="btn" data-act="devolver" data-id="${r.id}">Devolver</button></div></div>`).join('') : '<div class="empty">Nenhum empréstimo ativo.</div>'}</div>
+    <h3>Filas</h3>
+    <div class="list">${livrosComFila.length ? livrosComFila.map(l => `<div class="row"><div class="meta"><strong>${esc(l.titulo)}</strong><small>${filaDe(l.id).map((r, i) => `${i + 1}º ${esc(usuario(r.carteirinha).nome)}`).join(' · ')}</small></div></div>`).join('') : '<div class="empty">Nenhuma fila.</div>'}</div>
   </section>`;
 }
 
@@ -354,8 +359,8 @@ function aoClicar(e) {
   else if (t.dataset.act === 'retirar') executar(confirmarRetirada(id));
   else if (t.dataset.act === 'devolver') executar(devolver(id));
   else if (t.dataset.act === 'reset') {
-    if (confirm('Restaurar os dados de demonstração? Todas as alterações serão perdidas.')) {
-      S = dadosIniciais(); salvar(); toast('Dados de demonstração restaurados.'); render();
+    if (confirm('Restaurar os dados de demonstração?')) {
+      S = dadosIniciais(); salvar(); toast('Dados restaurados.'); render();
     }
   }
 }
@@ -368,7 +373,7 @@ function aoEnviarLogin(e) {
     if (!u) return toast('Carteirinha não encontrada.');
     sessao = { papel: 'usuario', carteirinha: u.carteirinha, nome: u.nome };
     aba = 'catalogo';
-    if (u.validade < hojeISO()) toast('Atenção: sua carteirinha está vencida. Você poderá consultar, mas não reservar.');
+    if (u.validade < hojeISO()) toast('Carteirinha vencida: apenas consulta.');
   } else {
     if (f1 !== FUNCIONARIO.usuario || $('#f2').value !== FUNCIONARIO.senha) return toast('Usuário ou senha incorretos.');
     sessao = { papel: 'func', nome: FUNCIONARIO.nome };
