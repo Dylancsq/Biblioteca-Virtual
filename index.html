@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca SESC Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📚</span>
+      <div>
+        <strong>Biblioteca SESC Online</strong>
+        <small>Reservas e empréstimos sem sair de casa</small>
+      </div>
+    </div>
+    <div id="userbox"></div>
+  </header>
+
+  <nav id="nav" class="tabs"></nav>
+  <main id="app"></main>
+
+  <footer class="footer">
+    <p>Protótipo acadêmico de ação extensionista. Não é um sistema oficial do SESC. Os dados ficam salvos apenas neste navegador.</p>
+    <button class="link" data-act="reset">Restaurar dados de demonstração</button>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
